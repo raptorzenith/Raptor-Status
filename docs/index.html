@@ -17,7 +17,7 @@ i{flex:1;background:currentColor;height:34px;border-radius:3px;color:#304158}
 footer{margin-top:35px;border-top:1px solid #263549;padding-top:18px}
 </style>
 <main>
-<header><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 21H10L16 5L23 35L29 16L32 21H39"/></svg>Raptor <span class="good">Status</span></div><small>Mesures publiées toutes les 5 min</small></header>
+<header><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 21H10L16 5L23 35L29 16L32 21H39"/></svg>Raptor <span class="good">Status</span></div><small>Contrôles prévus toutes les 5 min</small></header>
 <div id="content" aria-live="polite">Chargement…</div>
 <footer>Raptor Monitor · Heures locales · Les barres grises indiquent les contrôles manquants.</footer>
 </main>
@@ -57,7 +57,7 @@ async function update(){
    }
    const bottom=add(card,'div','','row')
    add(bottom,'small','60 derniers contrôles')
-   add(bottom,'small','Disponibilité sur 24 h · '+(s.rate==null?'—':s.rate.toFixed(2).replace('.',',')+' %'))
+   add(bottom,'small','Disponibilité sur 24 h ('+(s.samples?.length??0)+' contrôles) · '+(s.rate==null?'—':s.rate.toFixed(2).replace('.',',')+' %'))
    if(s.time)add(card,'small','Dernier contrôle le '+date(s.time))
   }
   add(page,'h2','Maintenances')

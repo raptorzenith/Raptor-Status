@@ -19,6 +19,8 @@ Les incidents sont reconstruits par nom à partir des 100 derniers événements 
 
 ## GitHub Pages
 
-https://raptorzenith.github.io/Raptor-Status/ sert docs sur main. Pour transmettre les mesures, lancez Publier.cmd sur la machine de Monitor avec Git Credential Manager connecté au compte ayant accès en écriture. Laissez cette fenêtre ouverte. Ctrl+C arrête les mises à jour. Relancez après redémarrage. Le serveur local sur 8788 est facultatif pour Pages.
+https://raptorzenith.github.io/Raptor-Status/ sert docs sur main. Le workflow .github/workflows/status.yml contrôle Raptor Dev toutes les cinq minutes environ depuis GitHub, même si le PC est éteint. Lancement manuel possible dans Actions → Surveillance Raptor. Les exécutions planifiées peuvent être retardées. La page indique un état inconnu après quinze minutes sans mesure récente.
 
-Toutes les cinq minutes, publish.mjs écrit uniquement les données filtrées et la date de publication dans status.json sur la branche publique live. Les versions antérieures restent dans Git. Gardez les noms et annonces publics, sans secrets. La page consulte cette branche chaque minute. Le cache de GitHub peut retarder la mise à jour. Après quinze minutes sans contrôle, le statut devient inconnu.
+Le contrôle utilise la variable de dépôt RAPTOR_DEV_URL (URL HTTPS publique sans secret), un délai de huit secondes et accepte les réponses 200 à 399 sans suivre les redirections. Les résultats, incidents et maintenances sont publics sur la branche live. La disponibilité correspond aux contrôles GitHub réussis parmi les contrôles réalisés sur les dernières 24 heures. Les intervalles sans mesure sont exclus.
+
+Pour publier une maintenance, modifier config.json puis envoyer sur main. La surveillance distante couvre uniquement Raptor Dev. Chaque service supplémentaire nécessite sa propre sonde dans cloud.mjs. Les modifications de Monitor et les alertes Discord restent locales. Publier.cmd est désactivé pour éviter les écritures concurrentes. Pour tester la logique hors ligne, utiliser node cloud.mjs --test.

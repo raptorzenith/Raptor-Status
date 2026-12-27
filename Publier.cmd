@@ -1,4 +1,4 @@
 @echo off
-cd /d "%~dp0"
-node publish.mjs
+echo GitHub Actions publie automatiquement les mesures. Aucun lancement local necessaire.
+echo https://github.com/raptorzenith/Raptor-Status/actions/workflows/status.yml
 pause

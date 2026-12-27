@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raptor Status — État des services</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a101a;color:#eef4fc;font:16px/1.5 system-ui;--green:#53dfad;--red:#ff7988;--gold:#ffcc77}
+main{width:min(900px,92%);margin:auto;padding:36px 0}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:750;display:flex;align-items:center;gap:8px;letter-spacing:-.7px}
+svg{width:37px;color:var(--green)}small,footer,.muted{color:#a1b1c7;font-size:14px}
+section,article{border:1px solid #263549;border-radius:17px;background:#111c2c;padding:clamp(16px,4vw,30px);margin-top:12px;overflow-wrap:anywhere}
+section{margin:36px 0;background:linear-gradient(115deg,color-mix(in srgb,currentColor 12%,#101927),#101927);border-color:color-mix(in srgb,currentColor 30%,#101927)}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-1px;margin:6px 0;color:white}
+h2{font-size:19px;margin:30px 0 0}b{font-size:17px}.tag{font-size:12px;letter-spacing:1.6px;font-weight:bold}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--gold)}
+.bars{display:flex;gap:clamp(2px,.4vw,5px);margin:24px 0 10px}
+i{flex:1;background:currentColor;height:34px;border-radius:3px;color:#304158}
+footer{margin-top:35px;border-top:1px solid #263549;padding-top:18px}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 21H10L16 5L23 35L29 16L32 21H39"/></svg>Raptor <span class="good">Status</span></div><small>Mesures publiées toutes les 5 min</small></header>
+<div id="content" aria-live="polite">Chargement…</div>
+<footer>Raptor Monitor · Heures locales · Les barres grises indiquent les contrôles manquants.</footer>
+</main>
+<script>
+const root=document.querySelector('#content')
+function add(parent,type,text='',cls=''){
+ const el=document.createElement(type)
+ el.className=cls
+ el.textContent=text
+ parent.append(el)
+ return el
+}
+const date=t=>new Date(t).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})
+async function update(){
+ const page=document.createDocumentFragment()
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/raptorzenith/Raptor-Status/live/status.json?minute='+Math.floor(Date.now()/60000),{signal:AbortSignal.timeout(6000)})
+  if(!response.ok)throw Error()
+  const {services,incidents,maintenances:scheduled,published}=await response.json()
+  const maintenances=scheduled.filter(m=>m.end>Date.now())
+  for(const s of services)if(!s.time||Date.now()-s.time>900000)s.ok=null
+  const down=services.some(s=>s.ok===false),unknown=!services.length||services.some(s=>s.ok==null)
+  const active=maintenances.some(m=>m.start<=Date.now())
+  const hero=add(page,'section','',down?'bad':unknown||active?'warn':'good')
+  add(hero,'div','●  ÉTAT GÉNÉRAL','tag')
+  add(hero,'h1',down?'Incident en cours':unknown?'État à confirmer':active?'Maintenance en cours':'Tous les services sont opérationnels')
+  add(hero,'small',unknown?'Données manquantes ou contrôle trop ancien.':'Dernière publication le '+date(published))
+  add(page,'h2','Services')
+  for(const s of services){
+   const card=add(page,'article'),top=add(card,'div','','row')
+   add(top,'b',s.name)
+   add(top,'span',s.ok==null?'● Inconnu':s.ok?'● Opérationnel':'● Indisponible',s.ok==null?'warn':s.ok?'good':'bad')
+   const bars=add(card,'div','','bars')
+   for(let j=0;j<60;j++){
+    const v=s.bars[j+s.bars.length-60]
+    add(bars,'i','',v==null?'':v?'good':'bad').title=v==null?'Sans mesure':v?'Succès':'Échec'
+   }
+   const bottom=add(card,'div','','row')
+   add(bottom,'small','60 derniers contrôles')
+   add(bottom,'small','Disponibilité sur 24 h · '+(s.rate==null?'—':s.rate.toFixed(2).replace('.',',')+' %'))
+   if(s.time)add(card,'small','Dernier contrôle le '+date(s.time))
+  }
+  add(page,'h2','Maintenances')
+  if(!maintenances.length)add(page,'article','Aucune maintenance prévue.','muted')
+  for(const m of maintenances){
+   const card=add(page,'article')
+   add(card,'b',(m.start<=Date.now()?'En cours · ':'Prévue · ')+m.title,'warn')
+   add(card,'div',date(m.start)+' → '+date(m.end),'muted')
+  }
+  add(page,'h2','Historique des incidents')
+  if(!incidents.length)add(page,'article','Aucun incident enregistré.','muted')
+  for(const e of incidents){
+   const card=add(page,'article')
+   add(card,'b',e.name+(e.end?' · Résolu':' · Rétablissement non confirmé'),e.end?'good':'bad')
+   add(card,'div',date(e.start)+(e.end?' → '+date(e.end):''),'muted')
+  }
+ }catch{add(page,'section','Données indisponibles. Nouvelle tentative automatique.','warn')}
+ root.replaceChildren(page)
+}
+update()
+setInterval(update,60000)
+</script></html>

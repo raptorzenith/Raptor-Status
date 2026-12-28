@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "id": "raptor-status",
+  "name": "Raptor Status",
+  "version": "1.0.0",
+  "author": "RaptorZenith",
+  "publisher": "RAPTOR",
+  "type": "web",
+  "category": "network",
+  "status": "stable",
+  "channel": "stable",
+  "description": {
+    "fr": "Disponibilité de Raptor Dev, maintenances et historique des incidents.",
+    "en": "Raptor Dev uptime, maintenance windows and incident history."
+  },
+  "repository": "raptorzenith/Raptor-Status",
+  "license": "LicenseRef-All-Rights-Reserved",
+  "platforms": [
+    "web"
+  ],
+  "languages": [
+    "fr"
+  ],
+  "sourceEntry": "docs/index.html",
+  "assets": {
+    "icon": "assets/raptor/icon.png",
+    "vector": "assets/raptor/icon.svg",
+    "banner": "assets/raptor/banner.png",
+    "cover": "assets/raptor/cover.png",
+    "screenshots": [
+      "assets/raptor/screenshots/status.png"
+    ]
+  },
+  "distribution": {
+    "provider": "github-pages",
+    "url": "https://raptorzenith.github.io/Raptor-Status/",
+    "packages": []
+  },
+  "capabilities": {
+    "portable": false,
+    "installable": false,
+    "launchable": true,
+    "updatable": false,
+    "uninstallable": false,
+    "repairable": false,
+    "requiresAdmin": false,
+    "offline": false
+  },
+  "dependencies": [
+    "Navigateur moderne avec JavaScript et accès Internet"
+  ],
+  "links": {
+    "documentation": "docs/RAPTOR_HUB.md",
+    "changelog": "CHANGELOG.md",
+    "issues": "https://github.com/raptorzenith/Raptor-Status/issues"
+  },
+  "website": "https://www.raptordev.eu",
+  "launchUrl": "https://raptorzenith.github.io/Raptor-Status/"
+}

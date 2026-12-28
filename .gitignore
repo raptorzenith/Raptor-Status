@@ -3,3 +3,9 @@ node_modules/
 *.sqlite*
 data.json
 *.log
+*.pem
+*.key
+*.pfx
+*.sqlite-*
+config.local.json
+SHA256SUMS.txt

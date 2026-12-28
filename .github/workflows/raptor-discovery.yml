@@ -1,0 +1,40 @@
+name: Raptor discovery
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-discovery.mjs
+      - run: node scripts/test-local.mjs
+      - run: node cloud.mjs --test
+  release:
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    needs: manifest
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node scripts/check-discovery.mjs --release
+          mkdir dist
+          cp raptor.json CHANGELOG.md LICENSE SHA256SUMS.txt assets/raptor/*.{png,svg} assets/raptor/screenshots/status.png dist/
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Raptor Status $GITHUB_REF_NAME" --notes-file CHANGELOG.md ./*
+        env:
+          GH_TOKEN: ${{ github.token }}

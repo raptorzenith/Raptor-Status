@@ -24,3 +24,7 @@ https://raptorzenith.github.io/Raptor-Status/ sert docs sur main. Le workflow .g
 Le contrôle utilise la variable de dépôt RAPTOR_DEV_URL (URL HTTPS publique sans secret), un délai de huit secondes et accepte les réponses 200 à 399 sans suivre les redirections. Les résultats, incidents et maintenances sont publics sur la branche live. La disponibilité correspond aux contrôles GitHub réussis parmi les contrôles réalisés sur les dernières 24 heures. Les intervalles sans mesure sont exclus.
 
 Pour publier une maintenance, modifier config.json puis envoyer sur main. La surveillance distante couvre uniquement Raptor Dev. Chaque service supplémentaire nécessite sa propre sonde dans cloud.mjs. Les modifications de Monitor et les alertes Discord restent locales. Publier.cmd est désactivé pour éviter les écritures concurrentes. Pour tester la logique hors ligne, utiliser node cloud.mjs --test.
+
+## Raptor Hub
+
+[Ouvrir Raptor Status](https://raptorzenith.github.io/Raptor-Status/) depuis un navigateur. La fiche web raptor-status respecte le profil provisoire de découverte 1.0. L’ouverture depuis le Hub reste à tester. [Guide](docs/RAPTOR_HUB.md) · [Suivi](RAPTOR_HUB_STATUS.md) · [English](README.en.md)

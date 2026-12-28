@@ -1,1 +1,1 @@
-{"published":1798412209907,"services":[{"name":"Raptor Dev","ok":true,"time":1798412209907,"rate":100,"samples":[[1798412209907,true]],"bars":[true]}],"incidents":[{"name":"Raptor Dev","start":1798406145319,"end":1798406152366}],"maintenances":[]}
+{"published":1798425793309,"services":[{"name":"Raptor Dev","ok":true,"time":1798425793309,"rate":100,"samples":[[1798412209907,true],[1798425793309,true]],"bars":[true,true]}],"incidents":[{"name":"Raptor Dev","start":1798406145319,"end":1798406152366}],"maintenances":[]}
